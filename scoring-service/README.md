@@ -36,13 +36,15 @@ each), propagates or creates `X-Request-Id`, and returns results in input order.
 Request errors use the shared safe error envelope. Logs contain only request ID,
 method, path, status, and exception type; they never include bodies or tokens.
 
-The bundled `tl-text-1.1.0` artifact is still `UNKNOWN` and explicitly
-not-for-serving. Accordingly, the service returns `UNKNOWN` with
-`SCORING_UNAVAILABLE` for adequate-length reviews, and `INSUFFICIENT_TEXT` for
-short reviews. It will not turn public hotel-review transfer metrics into
-Amazon scores. `/health` can report ready when the local artifact is warmed and
-the service token is set; that indicates the internal process is responsive,
-not that a model score is approved.
+The historical `tl-text-1.1.0` artifact record is explicitly not-for-serving,
+and the binary bundle is absent from this checkout. Without the bundle, this
+service is not ready and `/health` returns `not_ready`. If a verified local
+bundle is restored, the service returns `UNKNOWN` with `UNSUPPORTED_LANGUAGE`
+for adequate-length reviews while no language is approved, and
+`INSUFFICIENT_TEXT` for short reviews. Actual transport and service faults
+remain `SCORING_UNAVAILABLE` or `SCORING_TIMEOUT`. Public hotel-review transfer
+metrics are never Amazon scores. A ready `/health` response indicates only that
+the internal process is responsive, not that a model score is approved.
 
 Run the service boundary tests with:
 
@@ -124,8 +126,10 @@ redistribute derived model artifacts. The model card and aggregate evidence are
 committed separately. The scoring service verifies a present bundle against
 `TRUSTLOOP_EXPECTED_MODEL_VERSION` at startup and fails startup on corruption or
 version mismatch. The internal `/score` route returns contract-shaped `UNKNOWN`
-results while the model is experimental and the manual in-domain gate remains
-pending.
+results with `UNSUPPORTED_LANGUAGE` while no language has an approved in-domain
+model. It uses `INSUFFICIENT_TEXT` below the minimum word count; operational
+transport and timeout failures retain `SCORING_UNAVAILABLE` and
+`SCORING_TIMEOUT`. See the [per-language model decision](../docs/evidence/model-decision-v1.md).
 
 ## Test
 

@@ -1,0 +1,48 @@
+{
+  "gateVersion": "v2",
+  "frozenAt": "2026-11-29",
+  "frozenBy": "decision D30; docs/dataset/sample-plan-v1.2.md",
+  "sourceOfTruth": "docs/model-plan.md section 9 (Evaluation and acceptance gate); sample-plan-v1.2.md fixes the active sample frame",
+  "rule": "Thresholds are unchanged from gate-v1 and frozen before review-body selection and annotation. Changing any threshold or the v1.2 sample frame requires a new decision, a new gate version, and a fresh evaluation.",
+  "evaluatedOn": "MARC 2015-2019 held-out manual EN/FR test-split sample selected per docs/dataset/sample-plan-v1.2.md; public-dataset source labels are never gate labels",
+  "perLanguage": true,
+  "confidenceIntervals": "95% reported for every metric; the gate is a point-estimate check with intervals disclosed",
+  "languageFailureLadder": [
+    "MODEL (gate passed)",
+    "SIGNALS_ONLY (descriptive validated signals only, no score, engine labelled)",
+    "UNKNOWN (reason code; never a fabricated number)"
+  ],
+  "languages": {
+    "en": {
+      "aurocMin": 0.75,
+      "auprcMin": 0.7,
+      "f1ManipulatedAtPOrganic050Min": 0.7,
+      "eceMax": 0.1,
+      "brierMax": 0.2,
+      "explanationStabilityTop5JaccardMin": 0.8,
+      "explanationStabilityRuns": 3,
+      "determinism": "identical output for identical input and model version; full result hashed",
+      "latencyP95WarmMsMax": 1500,
+      "latencyProfile": "10-review batch, 4 vCPU / 8 GB RAM, CPU-only, warm model"
+    },
+    "fr": {
+      "aurocMin": 0.7,
+      "auprcMin": 0.65,
+      "f1ManipulatedAtPOrganic050Min": 0.65,
+      "eceMax": 0.15,
+      "brierMax": 0.25,
+      "explanationStabilityTop5JaccardMin": 0.8,
+      "explanationStabilityRuns": 3,
+      "determinism": "identical output for identical input and model version; full result hashed",
+      "latencyP95WarmMsMax": 1500,
+      "latencyProfile": "10-review batch, 4 vCPU / 8 GB RAM, CPU-only, warm model"
+    }
+  },
+  "notes": [
+    "AUPRC is reported with the class balance of the evaluation set stated.",
+    "F1 at p_organic = 0.50 is an operating point, not a deployed threshold.",
+    "A reliability curve is shown in the report alongside ECE.",
+    "English may pass while French fails; languages are gated independently (D13).",
+    "The manual sample is never used for adaptation, feature selection, threshold tuning, or calibration."
+  ]
+}

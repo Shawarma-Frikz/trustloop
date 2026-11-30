@@ -1,6 +1,6 @@
 # TrustLoop project documents
 
-This folder contains TrustLoop's product baseline and delivery plan. Phase 0.4's plans and gate are versioned; annotator sign-off and dataset acquisition remain explicit pre-Phase-1 work in [dataset closeout](dataset/README.md).
+This folder contains TrustLoop's product baseline and delivery plan. **Phase 0 is currently open.** Phase 1 implementation has started, but the Phase 0 human and hosted checks and gate review are not complete. See the [Phase 0 closeout checklist](evidence/phase-0-closeout.md) for the exact status and closure sequence. The approved corpus is already acquired and hash-pinned; independent annotator sign-off remains pending in [dataset closeout](dataset/README.md).
 
 ## Read in this order
 
@@ -23,4 +23,4 @@ These are planning documents, not implementation instructions to create every li
 
 The graphic charter and Figma prompt are not implementation code, but they are part of the baseline. They must be exported into [`docs/design/`](design/README.md) and linked from the product decisions before Phase 0 exits. The [copy deck](product-decisions.md#copy-deck) is normative and must not be duplicated inside a Figma file only.
 
-`contracts/v1/` is also created in Phase 0; until then it is a planned path, not a code artifact.
+`contracts/v1/` was created during Phase 0 work and is present in the repository. Its presence is evidence for that exit item; it does not by itself close the Phase 0 gate.

@@ -158,6 +158,8 @@ The gate is evaluated on the held-out manual in-domain sample, not on the traini
 
 The gate is a point-estimate check with confidence intervals reported and is evaluated per language. English may pass while French does not; a failing language returns `UNKNOWN` (or `SIGNALS_ONLY` if validated descriptive signals exist) and does not force a passing language into fallback. If the gate fails for a language:
 
+The active held-out frame and gate binding are [sample-plan v1.2](dataset/sample-plan-v1.2.md) and `scoring-service/evaluation/gate-v2.json` (D30). Gate-v2 preserves every threshold below; it changes the evidence frame to the permitted historical Amazon review corpus after live-page access failed. Results must be described as applying to that corpus and period.
+
 1. Improve data, labels, or features and re-evaluate.
 2. If it still fails, ship `SIGNALS_ONLY` (descriptive text patterns, no score, no probability) and label the engine visibly.
 3. If even the descriptive signals are not validated, return `UNKNOWN`. Never present an unvalidated heuristic as `MODEL`.

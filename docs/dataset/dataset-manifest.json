@@ -1,9 +1,9 @@
 {
-  "manifestVersion": "1.2",
+  "manifestVersion": "1.3",
   "frozenAt": "2026-10-30",
   "rule": "No live TrustLoop review text is ever used for training. Inference text is processed transiently and never retained. Raw datasets stay outside version control; this manifest records sources, licences, verification status, and hashes when files are acquired.",
   "verificationStates": {
-    "verified": "licence terms read and recorded from the distribution point during Phase 0",
+    "verified": "licence terms read and recorded from the authoritative source before use",
     "on-request": "distribution requires contacting the author; terms confirmed in writing before first use",
     "pending": "candidate listed; terms or rights basis are unresolved; do not acquire or use",
     "planned": "future collection not yet performed; no files or hashes exist"
@@ -45,10 +45,34 @@
         "negativeFiltered": 800
       },
       "bySplit": {
-        "train": {"en": 560, "sourceGroups": {"MTurk": 280, "TripAdvisor": 280}},
-        "dev": {"en": 80, "sourceGroups": {"MTurk": 40, "TripAdvisor": 40}},
-        "calibration": {"en": 80, "sourceGroups": {"MTurk": 40, "TripAdvisor": 40}},
-        "test": {"en": 80, "sourceGroups": {"MTurk": 40, "TripAdvisor": 40}}
+        "train": {
+          "en": 560,
+          "sourceGroups": {
+            "MTurk": 280,
+            "TripAdvisor": 280
+          }
+        },
+        "dev": {
+          "en": 80,
+          "sourceGroups": {
+            "MTurk": 40,
+            "TripAdvisor": 40
+          }
+        },
+        "calibration": {
+          "en": 80,
+          "sourceGroups": {
+            "MTurk": 40,
+            "TripAdvisor": 40
+          }
+        },
+        "test": {
+          "en": 80,
+          "sourceGroups": {
+            "MTurk": 40,
+            "TripAdvisor": 40
+          }
+        }
       },
       "sourceArchiveSha256": "f93674ef50e365886aeef5e651ac8990e8430d36e439ae1ca5fa6962a76a0a8e",
       "seed": 20261030,
@@ -69,6 +93,7 @@
       "verificationNote": "Terms read from the Kaggle dataset page on 2026-10-30. Non-commercial use covers coursework; data is not redistributed, so share-alike is not triggered. Attribute Ott, Cardie, Hancock (2011).",
       "reviewerData": "none collected; text-only",
       "redistribution": "forbidden by project rule; raw files stay out of version control",
+      "retentionPolicy": "local-only and ignored by version control; a clean CI checkout will not contain the raw archive",
       "localPath": "data/raw/ott-2011/",
       "files": [
         {
@@ -88,7 +113,11 @@
         "productId": "hotel",
         "sourceGroup": "source"
       },
-      "rowIdFields": ["hotel", "source", "deceptive"],
+      "rowIdFields": [
+        "hotel",
+        "source",
+        "deceptive"
+      ],
       "rowFilter": {
         "field": "polarity",
         "equals": "positive",
@@ -152,37 +181,37 @@
     },
     {
       "id": "manual-heldout-en",
-      "name": "In-domain manual held-out sample, English",
-      "role": "primary held-out evaluation (gate)",
+      "name": "MARC manual held-out evaluation sample, English",
+      "role": "primary held-out evaluation (gate); historical Amazon corpus sample; annotations pending",
       "language": "en",
-      "labelBasis": "manual codebook v1.1 (docs/dataset/codebook.md)",
-      "distributionPoint": "collected per docs/dataset/sample-plan.md; stored offline",
-      "license": "project-internal; evaluation-only; never used for training",
+      "labelBasis": "manual TrustLoop codebook v1.1; Amazon star labels are excluded",
+      "distributionPoint": "The Multilingual Amazon Reviews Corpus (Keung et al., 2020), test split via a Hugging Face mirror; original AWS hosting is deprecated",
+      "license": "Amazon academic-research-only terms; no redistribution, resale, or commercial use",
       "licenseUrl": null,
-      "verification": "planned",
-      "verificationNote": "Collection has not occurred. The v1.1 sampling method and annotation protocol are pre-registered. Review text, page URLs, and annotation rationales are never committed.",
-      "reviewerData": "never collected: no names, avatars, ratings, or profile links recorded",
-      "redistribution": "never",
+      "verification": "verified",
+      "verificationNote": "Original Amazon corpus terms checked 2026-11-29. EN test split archive SHA-256 c77950731169a57fcc74153d5e46b5ad7cbddd13c37eed5d2416975e68f54d62, 536112 bytes. Local body-only sample selected per docs/dataset/sample-plan-v1.2.md. Source archive discarded after extraction; annotations pending. Product/reviewer/source review IDs, ratings, and titles are not retained.",
+      "reviewerData": "source contains anonymized reviewer IDs; these were excluded and not retained in the evaluation sample",
+      "redistribution": "prohibited; academic research only; sample text remains local in ignored data/",
       "localPath": "data/eval/manual-heldout-en/",
       "files": [],
-      "labelMapping": "annotated organic / manipulated / uncertain"
+      "labelMapping": "human labels organic / manipulated / uncertain; Amazon stars are not labels"
     },
     {
       "id": "manual-heldout-fr",
-      "name": "In-domain manual held-out sample, French",
-      "role": "primary held-out evaluation (gate), French go/no-go input (D23)",
+      "name": "MARC manual held-out evaluation sample, French",
+      "role": "primary held-out evaluation (gate), French go/no-go input (D23); historical Amazon corpus sample; annotations pending",
       "language": "fr",
-      "labelBasis": "manual codebook v1.1 (docs/dataset/codebook.md)",
-      "distributionPoint": "collected per docs/dataset/sample-plan.md; stored offline",
-      "license": "project-internal; evaluation-only; never used for training",
+      "labelBasis": "manual TrustLoop codebook v1.1; Amazon star labels are excluded",
+      "distributionPoint": "The Multilingual Amazon Reviews Corpus (Keung et al., 2020), test split via a Hugging Face mirror; original AWS hosting is deprecated",
+      "license": "Amazon academic-research-only terms; no redistribution, resale, or commercial use",
       "licenseUrl": null,
-      "verification": "planned",
-      "verificationNote": "Collection has not occurred. The v1.1 sampling method and annotation protocol are pre-registered. French evaluation uses manual labels only; translated training data is augmentation and never evaluation input.",
-      "reviewerData": "never collected",
-      "redistribution": "never",
+      "verification": "verified",
+      "verificationNote": "Original Amazon corpus terms checked 2026-11-29. FR test split archive SHA-256 6f325712a60be82b06024e91c244a9394e80682dff5df8d652dfef55b831d0cb, 499603 bytes. Local body-only sample selected per docs/dataset/sample-plan-v1.2.md. Source archive discarded after extraction; annotations pending. Product/reviewer/source review IDs, ratings, and titles are not retained.",
+      "reviewerData": "source contains anonymized reviewer IDs; these were excluded and not retained in the evaluation sample",
+      "redistribution": "prohibited; academic research only; sample text remains local in ignored data/",
       "localPath": "data/eval/manual-heldout-fr/",
       "files": [],
-      "labelMapping": "annotated organic / manipulated / uncertain"
+      "labelMapping": "human labels organic / manipulated / uncertain; Amazon stars are not labels"
     }
   ],
   "augmentation": {

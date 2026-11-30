@@ -109,7 +109,7 @@ def test_warms_candidate_and_serves_contract_health_version_and_unknown_batch(mo
             {
                 "reviewKey": "review-B",
                 "status": "UNKNOWN",
-                "reasonCode": "SCORING_UNAVAILABLE",
+                "reasonCode": "UNSUPPORTED_LANGUAGE",
                 "signals": [],
                 "modelVersion": VERSION,
                 "engine": "MODEL",

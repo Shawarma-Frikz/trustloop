@@ -41,7 +41,13 @@ command.
 
 ## Status
 
-Phase 0 is still open. All four local harness suites pass and pull-request CI is configured. Remaining closeout work includes independent annotator calibration, named risk owners, a green hosted CI run, and the team's phase review. The live Phase 0.5 Amazon spike failed; synthetic fixtures are the documented development fallback. See the [Phase 0 checklist](docs/evidence/phase-0-closeout.md), [dataset closeout](docs/dataset/README.md), and [spike evidence](docs/evidence/spike-amazon.md).
+**Current gate: Phase 0 is OPEN.** Phase 1 implementation work has started and is substantially present, but that does not mean the Phase 0 exit gate has passed or that Phase 1 is complete. The roadmap is gate-based: a phase advances only when its exit evidence is complete and reviewed.
+
+The remaining Phase 0 closeout items are: two independent annotators complete the English and French calibration batches and record a separate Cohen's kappa (at least 0.60) and adjudication for each language; named owners are assigned to high-impact risks and the risk register is reviewed; a pull-request CI run is confirmed green; and the team completes and records the phase review, including its explanation of the data flow and score meaning. The approved corpus archive has already been acquired and its hash pinned; do not treat that as still pending.
+
+The live Amazon feasibility spike was a **no-go** in the tested unsigned session. The recorded synthetic-fixture fallback supports local development, but it does not establish dependable live Amazon extraction. To move model evaluation forward, local English (250) and French (175) review-body sheets have been prepared from the academic-use MARC corpus; both still need calibrated independent human labels. The current production model decision remains **`UNKNOWN` for both languages**: the English hotel-corpus candidate has no completed in-domain gate, and French has no separately trained candidate. Neither language returns a numeric model score. See the [language decision record](docs/evidence/model-decision-v1.md) and [active sample plan](docs/dataset/sample-plan-v1.2.md).
+
+**Next gate:** close Phase 0 using the checklist before describing the project as having passed M1 (“Frozen”). Then track Phase 1 against its own exit condition; the existing code is evidence of work in progress, not proof that its end-to-end, model, privacy, performance, and test requirements are all complete. See the [Phase 0 closeout checklist](docs/evidence/phase-0-closeout.md), [dataset closeout](docs/dataset/README.md), [Amazon spike evidence](docs/evidence/spike-amazon.md), and [delivery plan](docs/delivery-plan.md).
 
 ## Documentation
 

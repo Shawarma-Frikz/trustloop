@@ -1,4 +1,9 @@
-# Held-out manual evaluation sample · plan v1.1
+# Held-out manual evaluation sample · plan v1.1 (superseded)
+
+> Historical plan: its live-page sampling frame was not feasible in the recorded
+> anonymous Amazon session. The active evaluation frame is
+> [sample-plan-v1.2.md](sample-plan-v1.2.md), adopted under D30 before review
+> text selection or annotation. Keep this version for the decision history.
 
 **Status:** pre-registered before collection, 2026-10-30. This v1.1 resolves
 label-dependent resampling and adaptation ambiguities in v1.0. The gate

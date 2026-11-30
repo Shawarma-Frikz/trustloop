@@ -80,7 +80,7 @@ def _word_count(text: str) -> int:
     return len(text.split())
 
 
-def _unavailable_result(review_key: str, reason_code: str, model_version: str) -> dict:
+def _unknown_result(review_key: str, reason_code: str, model_version: str) -> dict:
     return {
         "reviewKey": review_key,
         "status": "UNKNOWN",
@@ -194,17 +194,16 @@ def create_app(
             return _error(request, 503, "INTERNAL_ERROR", "Scoring service is not ready.")
 
         model_version = request.app.state.expected_model_version
-        serving_approved = request.app.state.model_serving_enabled
         results = []
         for review in payload.reviews:
             if _word_count(review.text) < MIN_REVIEW_WORDS:
-                results.append(_unavailable_result(review.reviewKey, "INSUFFICIENT_TEXT", model_version))
-            elif not serving_approved:
-                results.append(_unavailable_result(review.reviewKey, "SCORING_UNAVAILABLE", model_version))
+                results.append(_unknown_result(review.reviewKey, "INSUFFICIENT_TEXT", model_version))
             else:
-                # Approval requires an in-domain gate and language routing. The
-                # current experimental bundle cannot enter this branch.
-                results.append(_unavailable_result(review.reviewKey, "SCORING_UNAVAILABLE", model_version))
+                # No language has an approved in-domain gate result, and this
+                # endpoint does not yet route to a per-language approved model.
+                # Keep the outcome as a stable unsupported-language state;
+                # SCORING_UNAVAILABLE is reserved for actual service failures.
+                results.append(_unknown_result(review.reviewKey, "UNSUPPORTED_LANGUAGE", model_version))
         return {"results": results}
 
     @application.exception_handler(Exception)

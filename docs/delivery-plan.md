@@ -11,7 +11,7 @@ Two rules apply to every phase:
 
 ## Phase 0 — Agree, freeze the contract, prove feasibility
 
-Current gate status: **open**. See the [Phase 0 closeout checklist](evidence/phase-0-closeout.md) for item-by-item evidence and pending human sign-offs.
+Current gate status: **OPEN — not passed**. Phase 1 implementation has started ahead of formal Phase 0 sign-off; code progress does not close the Phase 0 gate or establish that Phase 1 is complete. The approved corpus has been acquired and hash-pinned. Remaining Phase 0 closeout evidence is independent English and French annotator calibration/adjudication with a separate Cohen's kappa of at least 0.60 for each language, named high-impact risk owners and a recorded risk review, a confirmed green hosted PR CI run, and the recorded team review of data flow and score meaning. The live Amazon spike is a documented no-go with a synthetic-fixture fallback, not successful live-site validation. Follow the [Phase 0 closeout checklist](evidence/phase-0-closeout.md) and its exact closure sequence before marking M1 reached.
 
 - Keep this document set as the initial product baseline and add/confirm the decision register.
 - Create one `trustloop` monorepo with `backend/`, `scoring-service/`, `extension/`, `docs/`, and `contracts/v1/`.

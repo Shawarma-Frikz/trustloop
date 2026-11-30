@@ -114,9 +114,18 @@ def test_manifest_structure_and_verification_rules():
         # that collection is scheduled (held-out samples are collected later).
         for entry in source["files"]:
             path = REPO / source["localPath"] / entry["path"]
-            assert path.exists(), f"{sid}: {entry['path']} listed but absent"
-            digest = hashlib.sha256(path.read_bytes()).hexdigest()
-            assert digest == entry["sha256"], f"{sid}: hash mismatch for {entry['path']}"
+            if path.exists():
+                digest = hashlib.sha256(path.read_bytes()).hexdigest()
+                assert digest == entry["sha256"], f"{sid}: hash mismatch for {entry['path']}"
+            else:
+                # Approved raw corpora are intentionally ignored and omitted
+                # from clean checkouts; the manifest still pins their acquired
+                # hash. The data pipeline separately fails closed when run
+                # without the file.
+                assert source.get("retentionPolicy", "").startswith("local-only"), (
+                    f"{sid}: {entry['path']} is absent without a local-only retention policy"
+                )
+                assert len(entry["sha256"]) == 64 and entry["bytes"] > 0
     heldout = [s for s in manifest["sources"] if s["id"].startswith("manual-heldout")]
     assert {s["language"] for s in heldout} == {"en", "fr"}
     # The gate runs on the manual held-out sources only.
